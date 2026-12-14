@@ -8,7 +8,7 @@ import io.jsonwebtoken.security.Keys;
 
 public class JwtUtil {
 
-	private static final String SECRET_KEY = "chaveSuperSecretaParaJWTdeExemplo!@#123"; // Chave secreta (use uma mais segura)
+	private static final String SECRET_KEY = java.util.Objects.requireNonNull(System.getenv("JWT_SECRET"), "JWT_SECRET environment variable is required");
 
     private static SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
