@@ -48,7 +48,7 @@ services:
     environment:
       POSTGRES_DB: db_currency
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1234
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dev-only-change-me}
     volumes:
       - db-currency-data:/var/lib/postgresql/data
       
@@ -62,7 +62,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db-currency:5432/db_currency
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 1234
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-dev-only-change-me}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
       EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
       EUREKA_INSTANCE_HOSTNAME: currency-service
@@ -73,7 +73,7 @@ services:
     environment:
       POSTGRES_DB: db_product
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1234
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dev-only-change-me}
     volumes:
       - db-product-data:/var/lib/postgresql/data
     
@@ -88,7 +88,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db-product:5432/db_product
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 1234
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-dev-only-change-me}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
       EUREKA_INSTANCE_HOSTNAME: product-service
   # -------------------------------
@@ -97,7 +97,7 @@ services:
     environment:
       POSTGRES_DB: db_user
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1234
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dev-only-change-me}
     volumes:
       - db-user-data:/var/lib/postgresql/data
     
@@ -112,9 +112,10 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db-user:5432/db_user
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 1234
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-dev-only-change-me}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
       EUREKA_INSTANCE_HOSTNAME: auth-service
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
     
   # -------------------------------
   db-order:
@@ -122,7 +123,7 @@ services:
     environment:
       POSTGRES_DB: db_order
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1234
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dev-only-change-me}
     volumes:
       - db-order-data:/var/lib/postgresql/data
     
@@ -136,7 +137,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db-order:5432/db_order
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 1234
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-dev-only-change-me}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
       EUREKA_INSTANCE_HOSTNAME: order-service
     
@@ -152,6 +153,7 @@ services:
     environment:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
       EUREKA_INSTANCE_HOSTNAME: gateway-service
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
     
 # -------------------------------
   db-cart:
@@ -159,21 +161,21 @@ services:
     environment:
       POSTGRES_DB: db_cart
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1234
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dev-only-change-me}
     volumes:
       - db-cart-data:/var/lib/postgresql/data
     
   cart-service:
     image: cart-service:latest
     build:
-      context: ./cart-service
+      context: ./Cart-service
     depends_on:
       - discovery-service
       - db-cart
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db-cart:5432/db_cart
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 1234
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-dev-only-change-me}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
       EUREKA_INSTANCE_HOSTNAME: cart-service
   email-service:
@@ -186,6 +188,8 @@ services:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
       SPRING_CONFIG_IMPORT: optional:configserver:http://config-service:8888
       EUREKA_INSTANCE_HOSTNAME: email-service
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
 
   maps-service:
     image: maps-service:latest
