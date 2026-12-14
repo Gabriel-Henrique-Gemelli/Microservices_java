@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 public class JwtUtil {
 
-	private static final String SECRET_KEY = "chaveSuperSecretaParaJWTdeExemplo!@#123"; // Chave secreta (use uma mais segura)
+	private static final String SECRET_KEY = java.util.Objects.requireNonNull(System.getenv("JWT_SECRET"), "JWT_SECRET environment variable is required");
     private static final long EXPIRATION_TIME = 1000 * 60 * 60 * 24; // 1000 milisegundos * 60 segundos * 60 minutos * 24 horas
 
     private static SecretKey getSigningKey() {
