@@ -17,3 +17,6 @@ buildNumber.properties
 .classpath
 # Eclipse Workspace
 .metadata
+
+# local secrets
+.env
